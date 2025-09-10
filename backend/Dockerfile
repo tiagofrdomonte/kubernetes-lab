@@ -1,0 +1,16 @@
+FROM php:7.4-apache
+
+WORKDIR /var/www/html
+
+COPY . /var/www/html/
+
+RUN apt-get update && apt-get install -y \
+    libpng-dev \
+    libjpeg-dev \
+    libfreetype6-dev \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install -j$(nproc) gd \
+    && docker-php-ext-install pdo_mysql \
+    && docker-php-ext-install mysqli
+
+EXPOSE 80
